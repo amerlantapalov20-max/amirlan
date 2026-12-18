@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>НЦИС-КВЭ — Единая цифровая система</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M24 4 40 13v10c0 10-6.7 17.6-16 21C14.7 40.6 8 33 8 23V13L24 4Z"/><path d="m16 24 5 5 11-12"/></svg>
+      </div>
+      <div><strong>НЦИС-КВЭ</strong><span>Палата экспертных организаций</span></div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span><span>Главная</span></button>
+      <button class="nav-item" data-view="applications"><span class="nav-icon">□</span><span>Заявки</span><b id="navApplicationCount">12</b></button>
+      <button class="nav-item" data-view="customers"><span class="nav-icon">♙</span><span>Заказчики</span></button>
+      <button class="nav-item" data-view="executors"><span class="nav-icon">◇</span><span>Исполнители</span></button>
+      <button class="nav-item" data-view="documents"><span class="nav-icon">▤</span><span>Документы</span></button>
+      <button class="nav-item" data-view="chats"><span class="nav-icon">▣</span><span>Чаты по заявкам</span></button>
+      <button class="nav-item" data-view="support"><span class="nav-icon">?</span><span>Техподдержка</span></button>
+      <button class="nav-item" data-view="analytics"><span class="nav-icon">⌁</span><span>Аналитика</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>Настройки</span></button>
+      <div class="profile">
+        <div class="avatar">АО</div>
+        <div><strong id="profileName">Арман Отарбаев</strong><span id="profileRole">Администратор</span></div>
+        <button class="dots">•••</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Меню">☰</button>
+      <div class="search-wrap">
+        <span>⌕</span>
+        <input id="globalSearch" type="search" placeholder="Поиск по заявкам, заказчикам, документам..." />
+        <kbd>⌘ K</kbd>
+      </div>
+      <button class="icon-btn" id="notificationBtn" aria-label="Уведомления">♧<i></i></button>
+      <button class="primary-btn" id="newApplicationBtn"><span>＋</span> Новая заявка</button>
+    </header>
+
+    <section class="content" id="content"></section>
+  </main>
+
+  <div class="modal-backdrop" id="applicationModal" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" data-close="applicationModal">×</button>
+      <div class="modal-head">
+        <div class="step-icon">＋</div>
+        <div><span>НОВАЯ ЗАЯВКА</span><h2>Регистрация заявления</h2></div>
+      </div>
+      <form id="applicationForm">
+        <div class="form-grid">
+          <label>Наименование объекта<input name="object" required placeholder="Например: ЖК «Солнечный»" /></label>
+          <label>Заказчик<select name="customer" required><option value="">Выберите заказчика</option><option>ТОО «QAZ BUILD»</option><option>АО «СтройИнвест»</option><option>ТОО «ГрадПроект»</option></select></label>
+          <label>Исполнитель<select name="executor" required><option value="">Выберите исполнителя</option><option>ТОО «Expert Engineering»</option><option>Qazaq Expert Group</option><option>ТОО «СТРОЙЭКСПЕРТ»</option></select></label>
+          <label>Вид экспертизы<select name="type"><option>Комплексная вневедомственная экспертиза</option><option>Экспертиза проектной документации</option><option>Экспертиза сметной документации</option></select></label>
+        </div>
+        <div class="upload-box" id="uploadBox">
+          <div>⇧</div><strong>Перетащите документы сюда</strong><span>или выберите файлы на устройстве</span>
+          <input type="file" multiple id="fileInput" />
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-btn" data-close="applicationModal">Отмена</button><button type="submit" class="primary-btn">Создать заявку</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><span>✓</span><div><strong id="toastTitle">Готово</strong><p id="toastText">Действие выполнено</p></div></div>
+  <div class="modal-backdrop" id="loginModal" aria-hidden="false">
+    <div class="modal login-modal">
+      <div class="modal-head">
+        <div class="step-icon">ЭЦП</div>
+        <div><span>СИСТЕМНЫЙ ДОСТУП</span><h2>Вход в НЦИС-КВЭ</h2></div>
+      </div>
+      <form id="loginForm">
+        <div class="form-grid">
+          <label>Тип участника<select name="personType"><option value="company">Юридическое лицо</option><option value="individual">Физическое лицо</option></select></label>
+          <label>ИИН / БИН<input name="login" required placeholder="Введите ИИН или БИН" /></label>
+        </div>
+        <button type="submit" class="primary-btn login-submit">Войти через ЭЦП</button>
+      </form>
+    </div>
+  </div>
+  <script src="/vendor/ncalayer-client.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
